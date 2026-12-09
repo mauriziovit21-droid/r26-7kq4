@@ -1,6 +1,0 @@
-﻿$pw = 'C:\Users\VIT MAURIZIO\OneDrive\DITTE01\Desktop\Claude Work Space\CLIENTI\ODERZO\11 PORTALE R26\13 portale web'; $sc = 'C:\Users\VIT MAURIZIO\OneDrive\DITTE01\Desktop\Claude Work Space\CLIENTI\ODERZO\11 PORTALE R26\06 script PC casa'; $env:PYTHONIOENCODING = 'utf-8'
-while (-not ((Get-Content "$pw\STATO_render_stanze.txt" -Tail 1 -ErrorAction SilentlyContinue) -match 'FINE render stanze')) { Start-Sleep -Seconds 20 }
-& "$sc\portale_piante_tutte.ps1"
-foreach ($a in @(@('A01','PT',43), @('A02','PT',148), @('A03','PT',149), @('A04','PT',13), @('A06','P1',83), @('A07','P1',18))) {
-  if (Test-Path "$pw\img\pianta_$($a[0])_codex_in_scala.jpg") { python "$sc\portale_dati_alloggio.py" $a[0] $a[1] $a[2] | Add-Content "$pw\STATO_piante.txt" -Encoding utf8 }
-}
