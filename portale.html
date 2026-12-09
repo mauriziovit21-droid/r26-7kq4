@@ -371,7 +371,14 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
 .apre { position: fixed; inset: 0; z-index: 60; background: #000; overflow: hidden; transition: opacity .3s linear, background-color .9s linear; }
 .apre.mondo { background: #0c0c0d; }
 .luce-velo { position: fixed; inset: 0; z-index: 70; background: #f3efe7; opacity: 0; transition: opacity .35s ease; } .luce-velo.su { opacity: 1; }
-.luce-velo iframe { width: 100%; height: 100%; border: 0; display: block; }      /* un filo piu' chiaro del nero del video: con «lighten» il bordo del filmato non si vede mentre il foro si allarga */
+.luce-velo iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* 09/12 sera: VIDEO TOUR dell'alloggio (img/tour/A0X_tour.mp4, Happy Wan 480p dalla guida Blender, cartella 40) a tutto schermo */
+.tour-velo { position: fixed; inset: 0; z-index: 70; background: rgba(5, 5, 6, .97); display: grid; place-items: center; padding: 56px 34px 34px; opacity: 0; transition: opacity .35s ease; } .tour-velo.su { opacity: 1; }
+.tour-velo video { width: min(100%, calc((100vh - 90px) * 16 / 9)); height: auto; max-height: 100%; border-radius: 12px; background: #000; display: block; }
+.tour-velo .chiudi { position: absolute; top: 14px; right: 18px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255, 255, 255, .1); }
+.tour-velo .chiudi:hover { background: rgba(255, 255, 255, .2); }
+.tour-velo p { position: absolute; top: 22px; left: 24px; margin: 0; color: rgba(255, 255, 255, .7); }
+.tour-velo small { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, .45); font-size: 12px; }      /* un filo piu' chiaro del nero del video: con «lighten» il bordo del filmato non si vede mentre il foro si allarga */
 .apre[hidden] { display: none; } .apre.via { opacity: 0; pointer-events: none; }
 .apre video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 42%; transform-origin: 0 0; opacity: 0; will-change: transform, clip-path; mix-blend-mode: lighten; }
 .apre.pieno video { mix-blend-mode: normal; }
@@ -529,7 +536,8 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
   var G = window.GIRO || { n: 0, fotogrammi: [], migliore: {} }, AL = window.ALLOGGI || {};
   var IDS = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07'].filter(function (a) { return AL[a]; });
   var it = function (n, d) { return n.toFixed(d == null ? 2 : d).replace('.', ','); };
-  var TOUR = { A05: '../14%20tour%20camminabile/tour.html' };          // dove si puo' camminare dentro
+  var TOUR = {};          // 09/12: tolto A05 -> '../14%20tour%20camminabile/tour.html' (cartella che nella V2 non esiste: link rotto); al suo posto il VIDEO TOUR
+  var VIDEO_TOUR = { A01: 1, A02: 1, A03: 1, A04: 1, A05: 1, A06: 1, A07: 1 };   // img/tour/<A>_tour.mp4 + <A>_tour.jpg
   // GARAGE ASSEGNATI: G1 e' il box piu' vicino all'edificio, G7 il piu' lontano. PROVVISORIO (30/11): da confermare con Maurizio.
   var GARAGE = { A01: 'G1', A02: 'G2', A03: 'G3', A04: 'G4', A05: 'G5', A06: 'G6', A07: 'G7' };
   var DI_CHI = {}; Object.keys(GARAGE).forEach(function (a) { DI_CHI[GARAGE[a]] = a; });
@@ -724,6 +732,7 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
       affacciHtml(id) +
       '<div class="pertinenze">' + A.pertinenze.map(function (p) { return '<span>' + (p.nome === 'Garage' && GARAGE[id] ? 'Garage ' + GARAGE[id] : p.nome) + ' ' + it(p.sup) + ' m²</span>'; }).join('') + '</div>' +
       '<div class="azioni"><button type="button" class="pillola pillola--piena maiuscole" data-azione="pianta">Apri la pianta arredata <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3 11.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      (VIDEO_TOUR[id] ? '<button type="button" class="pillola pillola--vuota maiuscole" data-azione="tour">Video tour <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2v8l7-4z" fill="currentColor"/></svg></button>' : '') +
       (TOUR[id] ? '<a class="pillola pillola--vuota maiuscole" href="' + TOUR[id] + '">Cammina dentro</a>' : '') +
       (LUCE_PRONTE[id] ? '<button type="button" class="pillola pillola--vuota maiuscole" data-azione="luce">Luce naturale</button>' : '') + '</div>';
     $('chiedi').href = 'mailto:info@studiotecnicovit.it?subject=' + encodeURIComponent('Residence R26, alloggio ' + id);
@@ -738,8 +747,19 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
     D.body.appendChild(v); requestAnimationFrame(function () { v.classList.add('su'); });
   }
   function chiudiLuce() { var v = $('luce-velo'); if (v) v.remove(); }
+  function apriTour(id) {               // 09/12 sera: video tour dell'alloggio a tutto schermo; si chiude con la X, Esc o a fine video resta fermo
+    chiudiTour(); var v = D.createElement('div'); v.id = 'tour-velo'; v.className = 'tour-velo';
+    v.innerHTML = '<p class="maiuscole">Video tour · alloggio ' + id + '</p>' +
+      '<button type="button" class="chiudi" aria-label="Chiudi il video tour"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3 3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' +
+      '<video src="img/tour/' + id + '_tour.mp4" poster="img/tour/' + id + '_tour.jpg" controls autoplay muted playsinline preload="auto"></video>' +
+      '<small>Immagini indicative</small>';
+    v.querySelector('.chiudi').addEventListener('click', chiudiTour);
+    D.body.appendChild(v); requestAnimationFrame(function () { v.classList.add('su'); });
+  }
+  function chiudiTour() { var v = $('tour-velo'); if (v) { var x = v.querySelector('video'); if (x) x.pause(); v.remove(); } }
   addEventListener('message', function (e) { if (e.data === 'chiudi-luce') chiudiLuce(); });
   function indietro() {
+    if ($('tour-velo')) return chiudiTour();
     if ($('luce-velo')) return chiudiLuce();
     if ($('visore').classList.contains('aperto')) return chiudiVisore();
     if (B.dataset.stanza) { delete B.dataset.stanza; stato.stanza = null; segnaStanza(null); return; }
@@ -750,6 +770,7 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
     var a = e.target.closest('[data-azione]'); if (!a) return;
     if (a.dataset.azione === 'indietro') indietro();
     if (a.dataset.azione === 'luce') apriLuce(stato.alloggio);
+    if (a.dataset.azione === 'tour') apriTour(stato.alloggio);
     if (a.dataset.azione === 'pianta') apriPianta();
   });
   $('scegli').addEventListener('click', function () { var b = elenco.querySelector('button'); if (b) { elenco.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 600, easing: 'ease-out' }); b.focus(); } });
@@ -798,7 +819,7 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
       '<button type="button" class="chiudi" aria-label="Chiudi la scheda del locale"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3 3 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' +
       '<div class="stanza__testo"><p class="maiuscole" style="color:var(--tenue)">Alloggio ' + stato.alloggio + ' · ' + A.piano.toLowerCase() + '</p><h3>' + s.nome + '</h3>' +
       '<dl class="stanza__dati">' + (s.esterno ? (function () { var q = A.pertinenze.filter(function (x) { return x.nome.toLowerCase().slice(0, 5) === s.nome.toLowerCase().slice(0, 5); })[0]; return (s.sup != null ? '<div><dt>Superficie</dt><dd>' + it(s.sup) + ' m²</dd></div>' : '') + (q && A.esterni.length > 1 ? '<div><dt>' + q.nome + ' in tutto</dt><dd>' + it(q.sup) + ' m²</dd></div>' : ''); })() : '<div><dt>Superficie utile</dt><dd>' + it(s.sup) + ' m²</dd></div>') + (misOk(s) ? '<div><dt>Misure</dt><dd>' + it(s.lx) + ' × ' + it(s.ly) + ' m</dd></div>' : '') + (s.render ? '' : '<div><dt>Render</dt><dd>in preparazione</dd></div>') + (OR && OR.affacci[stato.alloggio] && OR.affacci[stato.alloggio].locali[s.id] ? '<div><dt>Esposizione</dt><dd>' + OR.affacci[stato.alloggio].locali[s.id].join(' · ') + '</dd></div>' : '') + '</dl>' +
-      '<div class="azioni" style="display:flex;gap:10px;flex-wrap:wrap">' + (TOUR[stato.alloggio] ? '<a class="pillola pillola--piena maiuscole" href="' + TOUR[stato.alloggio] + '">Cammina dentro</a>' : '') +
+      '<div class="azioni" style="display:flex;gap:10px;flex-wrap:wrap">' + (VIDEO_TOUR[stato.alloggio] ? '<button type="button" class="pillola pillola--piena maiuscole" data-azione="tour">Video tour</button>' : '') + (TOUR[stato.alloggio] ?'<a class="pillola pillola--piena maiuscole" href="' + TOUR[stato.alloggio] + '">Cammina dentro</a>' : '') +
       '<a class="pillola pillola--vuota maiuscole" href="' + $('chiedi').href + '">Richiedi informazioni</a></div></div>';
     $('stanza').querySelector('.chiudi').addEventListener('click', indietro);
     var f = $('stanza').querySelector('.stanza__foto'); if (f) f.addEventListener('click', function () { apriVisore(lista, k); });
