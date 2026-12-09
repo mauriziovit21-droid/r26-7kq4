@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="it" data-type="product" data-radius="sharp" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residence R26: sette alloggi in vendita a Colfrancui di Oderzo</title>
+<meta name="description" content="Bilocali, trilocali e quadrilocali da 55 a 130 m² con giardino o terrazza, garage e posto auto. Pianta arredata e render di ogni alloggio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Residence R26: sette alloggi in vendita a Colfrancui di Oderzo">
+<meta property="og:description" content="Bilocali, trilocali e quadrilocali da 55 a 130 m² con giardino o terrazza, garage e posto auto.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f2ef">
+<!-- <link rel="canonical" href="https://[dominio del residence]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- il CSS del momento anche qui: se la pagina viene aperta con doppio clic (senza server) i moduli non partono e la sezione resta ordinata -->
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<style>
+:root {
+  --p-bg: #f3f2ef; --p-surface: #e7e6e3; --p-ink: #1c1b19; --p-muted: #656461;
+  --p-accent: #6e1623; --p-accent-ink: #f3f2ef; --p-action: #6e1623; --p-action-ink: #f3f2ef;
+  --p-inv-bg: #1c1b19; --p-inv-surface: #282725; --p-inv-ink: #f3f2ef; --p-inv-muted: #999895;
+  --p-inv-accent: #f3f2ef; --p-inv-accent-ink: #1c1b19; --p-inv-action: #f3f2ef; --p-inv-action-ink: #1c1b19;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<!-- CSS della pagina: solo dentro i disegni (la pianta chiave) e l'elenco degli alloggi -->
+<style>
+  .menu-card .panel { --p-h: 200px; }
+  /* pianta chiave: le stanze di ogni alloggio, i muri sono lo spazio tra una stanza e l'altra */
+  .chiave { display: block; width: 100%; height: auto; }
+  .chiave__scala { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+  .chiave__alloggio path { fill: color-mix(in oklab, var(--ink) 16%, var(--bg)); transition: fill 180ms var(--ease); }
+  .chiave__alloggio text { font: var(--display-weight) 19px/1 var(--font-display); letter-spacing: -0.02em; text-anchor: middle; dominant-baseline: central; fill: var(--ink); transition: fill 180ms var(--ease); pointer-events: none; }
+  .chiave__alloggio--attesa path { fill: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
+  .chiave__alloggio--attesa text { fill: var(--muted); }
+  a.chiave__alloggio { cursor: pointer; }
+  a.chiave__alloggio:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  a.chiave__alloggio:focus-visible path { stroke: var(--bg); stroke-width: 1.5; }
+  a.chiave__alloggio:hover path, a.chiave__alloggio:focus-visible path, a.chiave__alloggio.is-on path { fill: var(--action); }
+  a.chiave__alloggio:hover text, a.chiave__alloggio:focus-visible text, a.chiave__alloggio.is-on text { fill: var(--action-ink); }
+  .chiave__alloggio--attesa.is-on path { fill: color-mix(in oklab, var(--ink) 30%, var(--bg)); }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  #alloggi .rows > li { padding-block: var(--s-4); }
+  #alloggi .rows > li:first-child { padding-top: 0; }
+  #alloggi .rows__name, #alloggi .rows__value { transition: color 180ms var(--ease); }
+  #alloggi .rows > li.is-on :is(.rows__name, .rows__value) { color: var(--action); }
+  #alloggi .rows__name a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+  .elenco__testa { display: flex; justify-content: space-between; margin: 0 0 var(--s-4); }
+  /* il modello: immagine e poligoni nello stesso disegno, cosi' restano sovrapposti a ogni larghezza */
+  .modello { position: relative; aspect-ratio: 1600 / 680; background: var(--surface); border-radius: var(--r-lg); overflow: clip; }
+  .modello__scena { display: block; width: 100%; height: 100%; }
+  .modello__scena image { opacity: 0; transition: opacity 420ms var(--ease); }
+  .modello__scena image.is-on, .modello__scena:not(.is-vivo) image { opacity: 1; }
+  .modello__scena g[data-vista] { display: none; }
+  .modello__scena g[data-vista].is-on { display: inline; }
+  .modello__alloggio { cursor: pointer; }
+  .modello__alloggio path { fill: var(--p-accent); fill-opacity: 0; stroke: #fff; stroke-opacity: 0; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill-opacity 200ms var(--ease), stroke-opacity 200ms var(--ease); }
+  .modello__alloggio:hover path, .modello__alloggio:focus-visible path, .modello__alloggio.is-on path { fill-opacity: .5; stroke-opacity: 1; }
+  .modello__alloggio:focus-visible { outline: none; }
+  .modello__alloggio:focus-visible path { stroke: #fff; stroke-opacity: 1; stroke-width: 4; }
+  .modello__segno { transition: transform 220ms cubic-bezier(.2, .8, .2, 1); transform-box: fill-box; transform-origin: center; }
+  .modello__segno rect { fill: #f3f2ef; stroke: rgba(28, 27, 25, .28); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 180ms var(--ease); }
+  .modello__segno text { font: 500 17px/1 var(--font-text); fill: #1c1b19; text-anchor: middle; dominant-baseline: central; transition: fill 180ms var(--ease); }
+  .modello__alloggio:hover .modello__segno, .modello__alloggio:focus-visible .modello__segno, .modello__alloggio.is-on .modello__segno { transform: translateY(-5px) scale(1.14); }
+  .modello__alloggio:hover .modello__segno rect, .modello__alloggio:focus-visible .modello__segno rect, .modello__alloggio.is-on .modello__segno rect { fill: #1c1b19; }
+  .modello__alloggio:hover .modello__segno text, .modello__alloggio:focus-visible .modello__segno text, .modello__alloggio.is-on .modello__segno text { fill: #f3f2ef; }
+  .modello__info { position: absolute; z-index: 2; left: 0; top: 0; margin: 0; padding: var(--s-2) var(--s-3); background: #1c1b19; color: #f3f2ef; border-radius: var(--r-sm); font: 500 var(--t-small)/1.3 var(--font-text); white-space: nowrap; pointer-events: none; }
+  .modello__info span { font-weight: 400; color: #c9c7c2; margin-left: var(--s-2); font-variant-numeric: tabular-nums; }
+  .modello__vista { position: absolute; left: var(--s-4); bottom: var(--s-4); margin: 0; padding: var(--s-1) var(--s-3); background: #f3f2ef; color: #1c1b19; border-radius: var(--r-sm); }
+  /* la pianta del piano accanto all'elenco */
+  .piani { display: grid; gap: var(--s-4); }
+  .piani__scelta { display: flex; gap: var(--s-1); }
+  .piani__scelta button { appearance: none; height: 44px; padding-inline: var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: none; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+  .piani__scelta button:hover { border-color: var(--ink); }
+  .piani__scelta button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .piani .piano[hidden] { display: none; }
+  @media (max-width: 1023px) { .piani { grid-column: 1 / -1; max-width: 520px; } }
+  @media (max-width: 639px) {
+    .modello { aspect-ratio: 16 / 9; }
+    .modello__info { display: none; }
+    .modello__segno text { font-size: 34px; }
+    .modello__segno rect { transform: scale(2); transform-box: fill-box; transform-origin: center; }
+  }
+  /* il nome largo quanto la pagina a ogni larghezza (13 lettere: piu' piccolo di quello del kit) */
+  .close__word { font-size: min(14.5vw, 216px); }
+  /* tablet in piedi: le due piante restano affiancate; interni e garage impilati su due schermi */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #interni, #garage { --h: 2; }
+    #interni .frame { --ratio: 110%; height: auto; }
+    #esterni:not(.is-live) .mo-pc__visual > img { max-height: 22svh; }
+  }
+  @media (max-width: 639px) {
+    #interni .frame { --ratio: 75%; height: auto; }
+    #alloggi, #interni, #garage { --hm: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .chiave__alloggio path, .chiave__alloggio text, #alloggi .rows > li, .modello__scena image, .modello__alloggio path, .modello__segno { transition: none; } .modello__alloggio:hover .modello__segno, .modello__alloggio.is-on .modello__segno { transform: none; } }
+</style>
+</head>
+<body>
+<!-- type: product (site-kind other)
+     deal: hero product, nav nav-cards, close close-word, footer footer-dark, rhythm brand-band, buttons pill, mark dots, grounds none
+     palette: i colori dello Studio Tecnico VIT (start.mjs brand): fondo neutro chiaro, inchiostro quasi nero, granata solo come accento e come banda
+     type: bricolage (Bricolage Grotesque / Figtree)
+     moments: pinned-chapters in #esterni -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="dots" aria-hidden="true"></span>Residence R26</a>
+    <nav class="nav__links" aria-label="Principale">
+      <div class="nav__item">
+        <a class="nav__link" href="#alloggi">Alloggi <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#alloggi">
+              <div class="panel"><img class="frame__img" src="img/home/ingresso.jpg" srcset="img/home/ingresso-800.jpg 800w, img/home/ingresso.jpg 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="L'ingresso del residence con l'insegna R26, visto dalla strada" loading="lazy"></div>
+              <span class="t-card">Piano terra</span>
+              <span class="t-small muted">Quattro alloggi con giardino privato e portico</span>
+            </a>
+            <a class="menu-card span-4" href="#alloggi">
+              <div class="panel"><img class="frame__img" src="img/home/fronte-sud.jpg" srcset="img/home/fronte-sud-800.jpg 800w, img/home/fronte-sud.jpg 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il fronte del residence con le terrazze del primo piano" loading="lazy"></div>
+              <span class="t-card">Primo piano</span>
+              <span class="t-small muted">Tre alloggi con terrazza</span>
+            </a>
+            <a class="menu-card span-4" href="alloggio.html?id=A05">
+              <div class="panel"><img class="frame__img" src="img/home/cucina.jpg" srcset="img/home/cucina-800.jpg 800w, img/home/cucina.jpg 900w" sizes="(max-width: 1023px) 100vw, 50vw" alt="La cucina e il tavolo da pranzo dell'alloggio A05" loading="lazy"></div>
+              <span class="t-card">Alloggio A05</span>
+              <span class="t-small muted">Pianta arredata e render di ogni stanza</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#esterni">Esterni</a></div>
+      <div class="nav__item"><a class="nav__link" href="#interni">Interni</a></div>
+      <div class="nav__item"><a class="nav__link" href="#garage">Garage</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:info@studiotecnicovit.it?subject=Residence%20R26">Richiedi informazioni</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO product: la riga di testa, poi il residence da bordo a bordo fino al piede dello schermo -->
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Sette alloggi a Colfrancui di Oderzo</h1>
+          <p class="hero__lead">Bilocali, trilocali e quadrilocali da 55 a 130 m² commerciali, con giardino al piano terra o terrazza al primo piano, garage e posto auto.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:info@studiotecnicovit.it?subject=Residence%20R26">Richiedi informazioni</a><a class="btn btn--secondary" href="#alloggi">Scegli un alloggio</a></div>
+      </div>
+      <div class="hero__stage">
+        <picture>
+          <source media="(max-width: 639px)" srcset="img/home/residence-dalla-strada-verticale.jpg">
+          <source media="(max-width: 1023px)" srcset="img/home/residence-dalla-strada-quadrata.jpg">
+          <img src="img/home/residence-dalla-strada.jpg" alt="Il Residence R26 visto dalla strada: due piani bianchi con terrazze in vetro, giardini al piano terra e il corpo dei garage a sinistra" style="--ly-pos: 50% 58%" fetchpriority="high" data-source="client" data-subject="il residence dalla strada">
+        </picture>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ALLOGGI: due schermi. Riga 1 le due piante chiave (dal modello di progetto), riga 2 l'elenco dei sette alloggi.
+       Le piante e l'elenco tra i segnaposto li riscrive "06 script PC casa\portale_home_chiave.py". -->
+  <section class="section g2" id="alloggi" aria-labelledby="alloggi-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head section-head--row">
+          <div><h2 id="alloggi-h">Sette alloggi su due piani. <span class="muted">Scegli il tuo sul modello.</span></h2></div>
+          <button class="btn btn--secondary" type="button" id="gira" aria-describedby="vista-nome">Gira il modello</button>
+        </div>
+        <!-- il modello: 4 viste rese da Blender, i poligoni degli alloggi vengono da "dati/viste_modello.js"
+             (script portale_viste_modello.py + portale_viste_poligoni.py). Senza script resta la prima vista. -->
+        <div class="modello" id="modello">
+          <svg class="modello__scena" viewBox="0 0 1600 680" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Il modello del residence: scegli un alloggio">
+            <image href="img/modello/modello_so.jpg" width="1600" height="680" data-vista="so"/>
+          </svg>
+          <p class="modello__info" id="modello-info" role="status" hidden></p>
+          <p class="modello__vista t-label" id="vista-nome">Vista da sud-ovest</p>
+        </div>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-7">
+          <p class="t-label muted elenco__testa"><span>Alloggio</span><span>Superficie commerciale</span></p>
+          <ul class="rows">
+          <!-- ELENCO -->
+          <li data-alloggio="A01" data-tipo="Bilocale al piano terra"><span class="rows__name"><a href="alloggio.html?id=A01">Alloggio A01</a><small>Bilocale al piano terra, 1 camera e 1 bagno</small></span><span class="rows__value">55,03 m²</span></li>
+            <li data-alloggio="A02" data-tipo="Bilocale al piano terra"><span class="rows__name"><a href="alloggio.html?id=A02">Alloggio A02</a><small>Bilocale al piano terra, 1 camera e 1 bagno</small></span><span class="rows__value">57,29 m²</span></li>
+            <li data-alloggio="A03" data-tipo="Trilocale al piano terra"><span class="rows__name"><a href="alloggio.html?id=A03">Alloggio A03</a><small>Trilocale al piano terra, 2 camere e 2 bagni</small></span><span class="rows__value">101,89 m²</span></li>
+            <li data-alloggio="A04" data-tipo="Quadrilocale al piano terra"><span class="rows__name"><a href="alloggio.html?id=A04">Alloggio A04</a><small>Quadrilocale al piano terra, 3 camere e 2 bagni</small></span><span class="rows__value">116,13 m²</span></li>
+            <li data-alloggio="A05" data-tipo="Quadrilocale al primo piano"><span class="rows__name"><a href="alloggio.html?id=A05">Alloggio A05</a><small>Quadrilocale al primo piano, 3 camere e 2 bagni</small></span><span class="rows__value">130,51 m²</span></li>
+            <li data-alloggio="A06" data-tipo="Trilocale al primo piano"><span class="rows__name"><a href="alloggio.html?id=A06">Alloggio A06</a><small>Trilocale al primo piano, 2 camere e 2 bagni</small></span><span class="rows__value">101,90 m²</span></li>
+            <li data-alloggio="A07" data-tipo="Quadrilocale al primo piano"><span class="rows__name"><a href="alloggio.html?id=A07">Alloggio A07</a><small>Quadrilocale al primo piano, 3 camere e 2 bagni</small></span><span class="rows__value">115,20 m²</span></li>
+          <!-- /ELENCO -->
+          </ul>
+        </div>
+        <div class="piani span-5 start-8">
+          <div class="piani__scelta" role="group" aria-label="Piano mostrato nella pianta">
+            <button type="button" data-piano="PT" aria-pressed="true">Piano terra</button>
+            <button type="button" data-piano="P1" aria-pressed="false">Primo piano</button>
+          </div>
+          <div class="piano" data-piano="PT">
+          <!-- CHIAVE:PT -->
+          <svg class="chiave" viewBox="0 0 266 208" role="group" aria-label="Pianta del piano terra con gli alloggi">
+            <path class="chiave__scala" d="M114.0 171.5 L119.0 171.5 L119.0 171.0 L119.5 171.0 L119.5 171.5 L124.5 171.5 L124.5 171.0 L126.0 171.0 L126.0 169.5 L126.5 169.5 L126.5 109.5 L141.5 109.5 L141.5 113.0 L142.0 113.0 L142.0 113.5 L151.0 113.5 L151.0 113.0 L151.5 113.0 L151.5 109.5 L184.0 109.5 L184.0 103.5 L186.0 103.5 L186.0 105.5 L203.0 105.5 L203.0 88.5 L186.0 88.5 L186.0 94.5 L184.0 94.5 L184.0 84.5 L176.5 84.5 L176.5 81.0 L176.0 81.0 L176.0 80.5 L167.0 80.5 L167.0 81.0 L166.5 81.0 L166.5 84.5 L96.5 84.5 L96.5 82.5 L94.0 82.5 L94.0 83.0 L93.5 83.0 L93.5 83.5 L93.0 83.5 L93.0 84.0 L92.5 84.0 L92.5 84.5 L85.5 84.5 L85.5 81.0 L85.0 81.0 L85.0 80.5 L76.0 80.5 L76.0 81.0 L75.5 81.0 L75.5 84.5 L73.5 84.5 L73.5 93.0 L71.5 93.0 L71.5 94.5 L71.0 94.5 L71.0 100.5 L71.5 100.5 L71.5 101.0 L71.0 101.0 L71.0 107.0 L71.5 107.0 L71.5 108.5 L73.5 108.5 L73.5 109.5 L111.5 109.5 L111.5 110.0 L111.0 110.0 L111.0 113.0 L111.5 113.0 L111.5 121.0 L110.0 121.0 L110.0 121.5 L109.0 121.5 L109.0 130.5 L110.0 130.5 L110.0 131.0 L111.5 131.0 L111.5 169.5 L112.5 169.5 L112.5 171.0 L114.0 171.0 Z"/>
+            <a class="chiave__alloggio" href="alloggio.html?id=A01" data-alloggio="A01" aria-label="Alloggio A01, bilocale di 55,03 m²"><path d="M68.5 171.0 L80.0 171.0 L80.0 170.5 L80.5 170.5 L80.5 171.0 L91.5 171.0 L91.5 170.5 L92.5 170.5 L92.5 169.5 L108.5 169.5 L108.5 113.0 L65.5 113.0 L65.5 154.0 L65.0 154.0 L65.0 162.0 L65.5 162.0 L65.5 169.5 L67.5 169.5 L67.5 170.5 L68.5 170.5 Z M27.0 169.5 L53.5 169.5 L53.5 152.5 L27.0 152.5 L27.0 155.0 L25.0 155.0 L25.0 164.5 L27.0 164.5 Z M54.5 169.5 L64.5 169.5 L64.5 152.5 L63.5 152.5 L63.5 151.5 L55.5 151.5 L55.5 152.5 L54.5 152.5 L54.5 153.5 L54.0 153.5 L54.0 160.5 L54.5 160.5 Z M27.0 151.5 L64.5 151.5 L64.5 113.0 L27.0 113.0 L27.0 125.0 L25.0 125.0 L25.0 138.5 L27.0 138.5 Z"/><text x="86.9" y="141.7">A01</text></a>
+            <a class="chiave__alloggio" href="alloggio.html?id=A02" data-alloggio="A02" aria-label="Alloggio A02, bilocale di 57,29 m²"><path d="M12.0 80.0 L34.5 80.0 L34.5 51.0 L12.0 51.0 L12.0 59.0 L10.5 59.0 L10.5 70.5 L12.0 70.5 Z M35.5 80.0 L92.0 80.0 L92.0 31.5 L80.0 31.5 L80.0 30.0 L79.0 30.0 L79.0 29.5 L72.0 29.5 L72.0 30.0 L71.5 30.0 L71.5 29.5 L64.0 29.5 L64.0 30.0 L63.0 30.0 L63.0 31.5 L57.0 31.5 L57.0 29.5 L54.5 29.5 L54.5 30.0 L54.0 30.0 L54.0 30.5 L53.5 30.5 L53.5 38.0 L46.5 38.0 L46.5 64.0 L45.5 64.0 L45.5 64.5 L44.5 64.5 L44.5 63.5 L36.5 63.5 L36.5 64.5 L35.5 64.5 Z M35.5 63.5 L45.5 63.5 L45.5 51.0 L44.5 51.0 L44.5 50.5 L36.5 50.5 L36.5 51.0 L35.5 51.0 L35.5 53.5 L35.0 53.5 L35.0 61.5 L35.5 61.5 Z M12.0 50.0 L45.5 50.0 L45.5 37.0 L52.5 37.0 L52.5 12.0 L39.5 12.0 L39.5 10.5 L38.0 10.5 L38.0 10.0 L33.0 10.0 L33.0 10.5 L32.5 10.5 L32.5 10.0 L27.5 10.0 L27.5 10.5 L26.0 10.5 L26.0 12.0 L12.0 12.0 Z"/><text x="67.5" y="57.0">A02</text></a>
+            <a class="chiave__alloggio" href="alloggio.html?id=A03" data-alloggio="A03" aria-label="Alloggio A03, trilocale di 101,89 m²"><path d="M96.5 80.0 L128.0 80.0 L128.0 74.5 L128.5 74.5 L128.5 66.5 L128.0 66.5 L128.0 31.5 L115.0 31.5 L115.0 30.0 L114.0 30.0 L114.0 29.5 L108.5 29.5 L108.5 30.0 L108.0 30.0 L108.0 29.5 L103.0 29.5 L103.0 30.0 L102.0 30.0 L102.0 31.5 L96.5 31.5 Z M129.0 80.0 L163.5 80.0 L163.5 65.0 L129.0 65.0 Z M164.5 80.0 L231.0 80.0 L231.0 67.0 L232.5 67.0 L232.5 65.5 L233.0 65.5 L233.0 51.5 L232.5 51.5 L232.5 51.0 L233.0 51.0 L233.0 37.0 L232.5 37.0 L232.5 35.5 L231.0 35.5 L231.0 12.0 L174.5 12.0 L174.5 55.0 L174.0 55.0 L174.0 63.0 L174.5 63.0 L174.5 64.0 L180.0 64.0 L180.0 65.0 L164.5 65.0 Z M129.0 64.0 L173.5 64.0 L173.5 54.0 L172.5 54.0 L172.5 53.5 L164.5 53.5 L164.5 54.0 L145.0 54.0 L145.0 53.5 L137.0 53.5 L137.0 54.0 L129.0 54.0 L129.0 55.0 L128.5 55.0 L128.5 63.0 L129.0 63.0 Z M129.0 53.0 L155.5 53.0 L155.5 12.0 L145.5 12.0 L145.5 10.5 L144.5 10.5 L144.5 10.0 L137.0 10.0 L137.0 10.5 L136.0 10.5 L136.0 12.0 L129.0 12.0 Z M156.5 53.0 L173.5 53.0 L173.5 12.0 L169.5 12.0 L169.5 10.5 L160.0 10.5 L160.0 12.0 L156.5 12.0 L156.5 40.0 L164.5 40.0 L164.5 41.0 L156.5 41.0 Z"/><text x="202.0" y="47.0">A03</text></a>
+            <a class="chiave__alloggio" href="alloggio.html?id=A04" data-alloggio="A04" aria-label="Alloggio A04, quadrilocale di 116,13 m²"><path d="M212.5 197.5 L219.5 197.5 L219.5 197.0 L221.0 197.0 L221.0 195.5 L235.0 195.5 L235.0 178.5 L235.5 178.5 L235.5 170.5 L235.0 170.5 L235.0 169.5 L215.0 169.5 L215.0 168.5 L207.0 168.5 L207.0 169.5 L204.5 169.5 L204.5 170.5 L197.0 170.5 L197.0 195.5 L211.5 195.5 L211.5 197.0 L212.5 197.0 Z M236.0 195.5 L252.0 195.5 L252.0 187.5 L254.0 187.5 L254.0 178.0 L252.0 178.0 L252.0 169.5 L236.0 169.5 Z M147.0 171.0 L161.0 171.0 L161.0 170.5 L161.5 170.5 L161.5 171.0 L175.5 171.0 L175.5 170.5 L177.0 170.5 L177.0 169.5 L203.5 169.5 L203.5 114.0 L129.5 114.0 L129.5 169.5 L145.5 169.5 L145.5 170.5 L147.0 170.5 Z M204.5 168.5 L215.5 168.5 L215.5 156.5 L216.5 156.5 L216.5 148.5 L215.5 148.5 L215.5 132.5 L216.5 132.5 L216.5 124.5 L215.5 124.5 L215.5 123.5 L214.5 123.5 L214.5 122.5 L206.5 122.5 L206.5 123.5 L204.5 123.5 L204.5 150.5 L204.0 150.5 L204.0 158.5 L204.5 158.5 Z M216.5 168.5 L252.0 168.5 L252.0 152.5 L254.0 152.5 L254.0 143.5 L252.0 143.5 L252.0 140.0 L216.5 140.0 Z M216.5 139.0 L252.0 139.0 L252.0 136.0 L254.0 136.0 L254.0 126.5 L252.0 126.5 L252.0 123.5 L216.5 123.5 Z M204.5 122.0 L252.0 122.0 L252.0 108.5 L254.0 108.5 L254.0 97.0 L252.0 97.0 L252.0 84.5 L209.5 84.5 L209.5 114.0 L204.5 114.0 Z"/><text x="166.4" y="142.1">A04</text></a>
+          </svg>
+          <!-- /CHIAVE:PT -->
+          </div>
+          <div class="piano" data-piano="P1" hidden>
+          <!-- CHIAVE:P1 -->
+          <svg class="chiave" viewBox="0 0 266 208" role="group" aria-label="Pianta del primo piano con gli alloggi">
+            <path class="chiave__scala" d="M114.0 171.5 L119.0 171.5 L119.0 171.0 L119.5 171.0 L119.5 171.5 L124.5 171.5 L124.5 171.0 L126.0 171.0 L126.0 169.5 L126.5 169.5 L126.5 109.5 L144.0 109.5 L144.0 113.0 L144.5 113.0 L144.5 113.5 L153.5 113.5 L153.5 113.0 L154.0 113.0 L154.0 109.5 L184.0 109.5 L184.0 103.5 L186.0 103.5 L186.0 105.5 L203.0 105.5 L203.0 88.5 L186.0 88.5 L186.0 94.5 L184.0 94.5 L184.0 84.5 L179.0 84.5 L179.0 81.0 L178.5 81.0 L178.5 80.5 L169.5 80.5 L169.5 81.0 L169.0 81.0 L169.0 84.5 L97.0 84.5 L97.0 86.5 L96.5 86.5 L96.5 94.5 L97.0 94.5 L97.0 109.5 L111.5 109.5 L111.5 110.0 L111.0 110.0 L111.0 113.0 L111.5 113.0 L111.5 120.0 L110.0 120.0 L110.0 120.5 L109.0 120.5 L109.0 129.5 L110.0 129.5 L110.0 130.0 L111.5 130.0 L111.5 169.5 L112.5 169.5 L112.5 171.0 L114.0 171.0 Z"/>
+            <a class="chiave__alloggio" href="alloggio.html?id=A05" data-alloggio="A05" aria-label="Alloggio A05, quadrilocale di 130,51 m²"><path d="M47.5 171.0 L61.5 171.0 L61.5 170.5 L76.0 170.5 L76.0 170.0 L77.5 170.0 L77.5 169.5 L108.5 169.5 L108.5 113.0 L73.5 113.0 L73.5 114.0 L69.0 114.0 L69.0 108.5 L53.5 108.5 L53.5 114.0 L52.0 114.0 L52.0 113.5 L44.0 113.5 L44.0 114.0 L27.0 114.0 L27.0 169.5 L46.5 169.5 L46.5 170.5 L47.5 170.5 Z M26.0 113.0 L41.5 113.0 L41.5 84.5 L12.0 84.5 L12.0 91.5 L10.5 91.5 L10.5 103.0 L12.0 103.0 L12.0 109.5 L27.0 109.5 L27.0 110.0 L26.5 110.0 L26.5 110.5 L26.0 110.5 Z M42.5 113.0 L52.5 113.0 L52.5 97.5 L53.5 97.5 L53.5 89.0 L52.5 89.0 L52.5 72.0 L53.5 72.0 L53.5 64.0 L52.5 64.0 L52.5 53.0 L52.0 53.0 L52.0 52.5 L44.0 52.5 L44.0 53.0 L42.5 53.0 L42.5 64.5 L42.0 64.5 L42.0 72.5 L42.5 72.5 L42.5 93.0 L42.0 93.0 L42.0 101.0 L42.5 101.0 Z M53.5 107.5 L69.0 107.5 L69.0 81.5 L53.5 81.5 Z M12.0 80.0 L41.5 80.0 L41.5 43.0 L12.0 43.0 L12.0 54.5 L10.5 54.5 L10.5 68.0 L12.0 68.0 Z M53.5 80.0 L92.0 80.0 L92.0 31.5 L80.0 31.5 L80.0 30.0 L79.0 30.0 L79.0 29.5 L72.0 29.5 L72.0 30.0 L71.5 30.0 L71.5 29.5 L64.0 29.5 L64.0 30.0 L63.0 30.0 L63.0 31.5 L57.0 31.5 L57.0 29.5 L54.5 29.5 L54.5 30.0 L54.0 30.0 L54.0 30.5 L53.5 30.5 Z M42.5 52.0 L52.5 52.0 L52.5 12.0 L12.0 12.0 L12.0 18.0 L10.5 18.0 L10.5 19.0 L10.0 19.0 L10.0 23.0 L10.5 23.0 L10.5 24.0 L10.0 24.0 L10.0 28.0 L10.5 28.0 L10.5 29.0 L12.0 29.0 L12.0 42.0 L42.5 42.0 Z"/><text x="67.7" y="141.2">A05</text></a>
+            <a class="chiave__alloggio" href="alloggio.html?id=A06" data-alloggio="A06" aria-label="Alloggio A06, trilocale di 101,90 m²"><path d="M96.5 80.0 L128.0 80.0 L128.0 74.5 L128.5 74.5 L128.5 66.5 L128.0 66.5 L128.0 31.5 L115.0 31.5 L115.0 30.0 L114.0 30.0 L114.0 29.5 L108.5 29.5 L108.5 30.0 L108.0 30.0 L108.0 29.5 L103.0 29.5 L103.0 30.0 L102.0 30.0 L102.0 31.5 L96.5 31.5 Z M129.0 80.0 L166.5 80.0 L166.5 65.0 L129.0 65.0 Z M167.5 80.0 L231.0 80.0 L231.0 67.0 L232.5 67.0 L232.5 65.5 L233.0 65.5 L233.0 51.5 L232.5 51.5 L232.5 51.0 L233.0 51.0 L233.0 37.0 L232.5 37.0 L232.5 35.5 L231.0 35.5 L231.0 12.0 L174.5 12.0 L174.5 55.0 L174.0 55.0 L174.0 63.0 L174.5 63.0 L174.5 65.0 L167.5 65.0 Z M129.0 64.0 L173.5 64.0 L173.5 54.0 L172.5 54.0 L172.5 53.5 L164.5 53.5 L164.5 54.0 L145.0 54.0 L145.0 53.5 L137.0 53.5 L137.0 54.0 L129.0 54.0 L129.0 55.0 L128.5 55.0 L128.5 63.0 L129.0 63.0 Z M129.0 53.0 L155.5 53.0 L155.5 12.0 L145.5 12.0 L145.5 10.5 L144.5 10.5 L144.5 10.0 L137.0 10.0 L137.0 10.5 L136.0 10.5 L136.0 12.0 L129.0 12.0 Z M156.5 53.0 L173.5 53.0 L173.5 12.0 L169.5 12.0 L169.5 10.5 L160.0 10.5 L160.0 12.0 L156.5 12.0 L156.5 40.0 L164.5 40.0 L164.5 41.0 L156.5 41.0 Z"/><text x="202.3" y="46.8">A06</text></a>
+            <a class="chiave__alloggio" href="alloggio.html?id=A07" data-alloggio="A07" aria-label="Alloggio A07, quadrilocale di 115,20 m²"><path d="M239.5 197.5 L247.5 197.5 L247.5 197.0 L248.5 197.0 L248.5 195.5 L252.0 195.5 L252.0 181.5 L256.5 181.5 L256.5 177.5 L252.0 177.5 L252.0 169.5 L235.5 169.5 L235.5 170.5 L235.0 170.5 L235.0 178.5 L235.5 178.5 L235.5 195.5 L238.0 195.5 L238.0 197.0 L239.5 197.0 Z M211.5 197.0 L221.0 197.0 L221.0 195.5 L234.5 195.5 L234.5 169.5 L214.0 169.5 L214.0 168.5 L206.0 168.5 L206.0 169.5 L204.5 169.5 L204.5 170.5 L197.0 170.5 L197.0 195.5 L211.5 195.5 Z M147.5 171.0 L161.5 171.0 L161.5 170.5 L162.0 170.5 L162.0 171.0 L176.0 171.0 L176.0 170.5 L177.5 170.5 L177.5 169.5 L203.5 169.5 L203.5 159.0 L204.5 159.0 L204.5 151.0 L203.5 151.0 L203.5 114.0 L131.0 114.0 L131.0 169.5 L146.0 169.5 L146.0 170.5 L147.5 170.5 Z M204.5 168.5 L215.5 168.5 L215.5 155.5 L216.5 155.5 L216.5 147.5 L215.5 147.5 L215.5 134.0 L216.5 134.0 L216.5 127.0 L215.5 127.0 L215.5 123.5 L214.5 123.5 L214.5 122.5 L206.5 122.5 L206.5 123.5 L204.5 123.5 Z M216.5 168.5 L252.0 168.5 L252.0 152.5 L254.0 152.5 L254.0 143.5 L252.0 143.5 L252.0 140.0 L216.5 140.0 Z M216.5 139.0 L252.0 139.0 L252.0 136.0 L254.0 136.0 L254.0 126.5 L252.0 126.5 L252.0 123.5 L216.5 123.5 Z M204.5 122.0 L252.0 122.0 L252.0 108.5 L254.0 108.5 L254.0 97.0 L252.0 97.0 L252.0 84.5 L209.5 84.5 L209.5 114.0 L204.5 114.0 Z"/><text x="167.3" y="142.1">A07</text></a>
+          </svg>
+          <!-- /CHIAVE:P1 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTERNI: il momento pinned-chapters, due schermi -->
+  <section class="section" id="esterni" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="esterni-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="esterni-h">Uno spazio all'aperto per ogni alloggio</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Il giardino degli alloggi al piano terra</h3>
+            <p>I quattro alloggi del piano terra aprono il soggiorno su un giardino di proprietà, chiuso da una recinzione.</p>
+            <figure class="mo-pc__visual"><img src="img/home/giardino-piano-terra.jpg" srcset="img/home/giardino-piano-terra-800.jpg 800w, img/home/giardino-piano-terra.jpg 1302w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il giardino di un alloggio al piano terra, con il prato e il tavolo sotto il portico" width="1302" height="977"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Il portico davanti al soggiorno</h3>
+            <p>Sotto il portico c'è posto per un tavolo all'aperto, al riparo dal sole e dalla pioggia.</p>
+            <figure class="mo-pc__visual"><img src="img/home/portico-e-terrazza.jpg" srcset="img/home/portico-e-terrazza-800.jpg 800w, img/home/portico-e-terrazza.jpg 1304w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il portico di un alloggio al piano terra con il tavolo, e sopra la terrazza con il parapetto in vetro" width="1304" height="978"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>La terrazza degli alloggi al primo piano</h3>
+            <p>I tre alloggi del primo piano escono dal soggiorno sulla terrazza coperta, attraverso una vetrata scorrevole.</p>
+            <figure class="mo-pc__visual"><img src="img/home/terrazza-primo-piano.jpg" srcset="img/home/terrazza-primo-piano-800.jpg 800w, img/home/terrazza-primo-piano.jpg 1440w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il soggiorno dell'alloggio A05 visto dalla terrazza, attraverso la vetrata scorrevole aperta" width="1440" height="1080"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- INTERNI: lo split della pagina (testo a sinistra, una fotografia grande a destra) -->
+  <section class="section" id="interni" aria-labelledby="interni-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="interni-h">L'alloggio A05, stanza per stanza</h2>
+          <p>Le superfici utili dei locali. Sulla pianta arredata ognuno apre il suo render.</p>
+        </div>
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">Soggiorno con angolo cottura</span><span class="rows__value">46,31 m²</span></li>
+          <li><span class="rows__name">Camera matrimoniale</span><span class="rows__value">18,53 m²</span></li>
+          <li><span class="rows__name">Seconda camera</span><span class="rows__value">13,05 m²</span></li>
+          <li><span class="rows__name">Terza camera</span><span class="rows__value">10,91 m²</span></li>
+          <li><span class="rows__name">Bagno principale</span><span class="rows__value">7,87 m²</span></li>
+          <li><span class="rows__name">Secondo bagno</span><span class="rows__value">3,92 m²</span></li>
+        </ul>
+        <p style="margin-top: var(--s-5)"><a class="link" href="alloggio.html?id=A05">Apri la pianta di A05</a></p>
+      </div>
+      <a class="frame frame--photo frame--fill span-6 start-7" href="alloggio.html?id=A05" aria-label="Apri la pianta arredata dell'alloggio A05">
+        <img class="frame__img" src="img/home/soggiorno-a05.jpg" srcset="img/home/soggiorno-a05-800.jpg 800w, img/home/soggiorno-a05.jpg 1209w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il soggiorno dell'alloggio A05: tavolo da pranzo, cucina bianca e parquet in rovere" data-source="client" data-subject="il soggiorno di A05">
+      </a>
+    </div>
+  </section>
+
+  <!-- GARAGE: la banda nel colore dello Studio, una coppia di viste -->
+  <section class="section ground-brand" id="garage" aria-labelledby="garage-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="garage-h">Un garage e un posto auto per ogni alloggio</h2>
+        <p>I garage stanno in un corpo a parte, lungo la corte d'ingresso.</p>
+      </div>
+      <div class="grid">
+        <div class="frame frame--photo span-6" style="--ratio: 75%"><img class="frame__img" src="img/home/residence-dall-alto.jpg" srcset="img/home/residence-dall-alto-800.jpg 800w, img/home/residence-dall-alto.jpg 1302w" sizes="(max-width: 1023px) 100vw, 50vw" alt="Il residence visto dall'alto: il corpo dei garage con i pannelli solari sul tetto, la corte e l'edificio degli alloggi" data-source="client" data-subject="il residence dall'alto"></div>
+        <div class="frame frame--photo span-6" style="--ratio: 75%"><img class="frame__img" src="img/home/corte-dei-garage.jpg" srcset="img/home/corte-dei-garage-800.jpg 800w, img/home/corte-dei-garage.jpg 1350w" sizes="(max-width: 1023px) 100vw, 50vw" alt="La corte davanti alla fila dei garage, con l'edificio degli alloggi sullo sfondo" data-source="client" data-subject="la corte dei garage"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Chiedi la scheda del tuo alloggio</h2><p class="t-lead">Scrivi allo Studio Tecnico VIT, che segue il progetto.</p></div>
+        <a class="btn btn--primary" href="mailto:info@studiotecnicovit.it?subject=Residence%20R26">Richiedi informazioni<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Residence R26</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <p class="footer__lede">Sette alloggi in vendita a Colfrancui di Oderzo.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Alloggi</h3><ul><li><a href="#alloggi">Le piante dei due piani</a></li><li><a href="alloggio.html?id=A05">Alloggio A05</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Residence</h3><ul><li><a href="#esterni">Esterni</a></li><li><a href="#interni">Interni</a></li><li><a href="#garage">Garage</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Studio Tecnico VIT</h3><ul><li>Borgo San Giovanni, Portogruaro</li><li><a href="mailto:info@studiotecnicovit.it">info@studiotecnicovit.it</a></li><li><a href="tel:+390421705610">0421 705610</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Studio Tecnico VIT &nbsp; Immagini indicative: fanno fede il capitolato e le tavole di progetto.</span>
+        <div class="socials"></div>
+        <details class="credits"><summary>Arredi e alberi dei render: modelli 3D di autori Sketchfab</summary><p>Modelli con licenza CC BY 4.0 di atrodler, Georgeous, Yag1z, Jungle Jim, Dester, Momo, Renderpeople, AleixoAlonso, BertO, jimbogies, Mrxxx, 321Blender, Tesnime Ben Salah, KunalR, douglassantos.art, Deborah Kumagai, hectopod, propsworld.3d, dylanheyes e VRA, tutti su Sketchfab.</p></details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Azioni rapide">
+  <a class="btn btn--primary" href="mailto:info@studiotecnicovit.it?subject=Residence%20R26">Richiedi informazioni</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<!-- scelta dell'alloggio: modello, elenco e pianta del piano si accendono insieme -->
+<script src="dati/viste_modello.js"></script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', sez = document.getElementById('alloggi'), scena = sez.querySelector('.modello__scena');
+  var info = document.getElementById('modello-info'), box = document.getElementById('modello');
+  var dati = {};   // dall'elenco: nome, tipologia, superficie, collegamento
+  sez.querySelectorAll('.rows > li[data-alloggio]').forEach(function (li) {
+    var a = li.querySelector('a'); dati[li.dataset.alloggio] = { tipo: li.dataset.tipo, sup: li.querySelector('.rows__value').textContent, href: a ? a.getAttribute('href') : null };
+  });
+  function piano(p) {
+    sez.querySelectorAll('.piani .piano').forEach(function (d) { d.hidden = d.dataset.piano !== p; });
+    sez.querySelectorAll('.piani__scelta button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.piano === p)); });
+  }
+  sez.querySelectorAll('.piani__scelta button').forEach(function (b) { b.addEventListener('click', function () { piano(b.dataset.piano); }); });
+  function accendi(id, si) {
+    sez.querySelectorAll('[data-alloggio="' + id + '"]').forEach(function (x) { x.classList.toggle('is-on', si); });
+    if (si) piano(id <= 'A04' ? 'PT' : 'P1');
+  }
+  function lega(el) {
+    var id = el.dataset.alloggio;
+    el.addEventListener('mouseenter', function () { accendi(id, true); }); el.addEventListener('mouseleave', function () { accendi(id, false); });
+    el.addEventListener('focusin', function () { accendi(id, true); }); el.addEventListener('focusout', function () { accendi(id, false); });
+  }
+  sez.querySelectorAll('[data-alloggio]').forEach(lega);
+
+  var V = window.VISTE; if (!V) return;
+  var ordine = ['so', 'se', 'ne', 'no'], ora = 0;
+  ordine.forEach(function (v, i) {
+    var im = scena.querySelector('image[data-vista="' + v + '"]');
+    if (!im) { im = document.createElementNS(NS, 'image'); im.setAttribute('width', 1600); im.setAttribute('height', 680); im.dataset.vista = v; im.dataset.href = V[v].img; scena.insertBefore(im, scena.querySelector('g')); }
+    var g = document.createElementNS(NS, 'g'); g.dataset.vista = v; scena.appendChild(g);
+    Object.keys(V[v].alloggi).forEach(function (id) {
+      var q = V[v].alloggi[id], d = dati[id] || {}, a = document.createElementNS(NS, d.href ? 'a' : 'g');
+      a.setAttribute('class', 'modello__alloggio'); a.dataset.alloggio = id;
+      if (d.href) { a.setAttribute('href', d.href); a.setAttribute('aria-label', 'Alloggio ' + id + ', ' + (d.tipo || '') + ', ' + (d.sup || '') + ' commerciali'); }
+      var pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', q.d); a.appendChild(pa);
+      var s = document.createElementNS(NS, 'g'); s.setAttribute('class', 'modello__segno'); s.setAttribute('transform', 'translate(' + q.x + ' ' + q.y + ')');
+      var r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -27); r.setAttribute('y', -15); r.setAttribute('width', 54); r.setAttribute('height', 30); r.setAttribute('rx', 3);
+      var t = document.createElementNS(NS, 'text'); t.textContent = id; s.appendChild(r); s.appendChild(t); a.appendChild(s);
+      a.addEventListener('mousemove', function (e) {
+        var b = box.getBoundingClientRect(); info.hidden = false;
+        info.innerHTML = 'Alloggio ' + id + '<span>' + (d.tipo || '') + ' · ' + (d.sup || '') + ' commerciali</span>';
+        var x = e.clientX - b.left + 16, y = e.clientY - b.top + 18, w = info.offsetWidth;
+        if (x + w > b.width - 8) x = e.clientX - b.left - w - 12;
+        info.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(Math.min(y, b.height - 44)) + 'px)';
+      });
+      a.addEventListener('mouseleave', function () { info.hidden = true; });
+      lega(a); g.appendChild(a);
+    });
+  });
+  function mostra(i) {
+    ora = (i + ordine.length) % ordine.length; var v = ordine[ora];
+    scena.querySelectorAll('image').forEach(function (im) {
+      if (im.dataset.vista === v && im.dataset.href) { im.setAttribute('href', im.dataset.href); delete im.dataset.href; }
+      im.classList.toggle('is-on', im.dataset.vista === v);
+    });
+    scena.querySelectorAll('g[data-vista]').forEach(function (g) { g.classList.toggle('is-on', g.dataset.vista === v); });
+    document.getElementById('vista-nome').textContent = 'Vista ' + V[v].nome; info.hidden = true;
+    var poi = scena.querySelector('image[data-vista="' + ordine[(ora + 1) % 4] + '"]');   // prepara la prossima
+    if (poi && poi.dataset.href) { var pre = new Image(); pre.src = poi.dataset.href; }
+  }
+  document.getElementById('gira').addEventListener('click', function () { mostra(ora + 1); });
+  scena.classList.add('is-vivo'); mostra(0);
+})();
+</script>
+</body>
+</html>

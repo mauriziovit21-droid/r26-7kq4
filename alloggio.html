@@ -1,0 +1,330 @@
+﻿<!doctype html>
+<html lang="it" data-type="product" data-radius="sharp" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residence R26: pianta arredata e superfici dell'alloggio</title>
+<meta name="description" content="Pianta arredata in scala, superfici di ogni locale e render delle stanze di un alloggio del Residence R26 a Colfrancui di Oderzo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f2ef">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #f3f2ef; --p-surface: #e7e6e3; --p-ink: #1c1b19; --p-muted: #656461;
+  --p-accent: #6e1623; --p-accent-ink: #f3f2ef; --p-action: #6e1623; --p-action-ink: #f3f2ef;
+  --p-inv-bg: #1c1b19; --p-inv-surface: #282725; --p-inv-ink: #f3f2ef; --p-inv-muted: #999895;
+  --p-inv-accent: #f3f2ef; --p-inv-accent-ink: #1c1b19; --p-inv-action: #f3f2ef; --p-inv-action-ink: #1c1b19;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+}
+/* PAGINA ALLOGGIO: e' uno strumento (pianta + superfici + render), non una pagina a schermi interi.
+   Usa colori, caratteri, barra, pulsanti e piede del sistema; il resto e' qui sotto. */
+.unita { padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-9); }
+.unita__corpo { align-items: start; row-gap: var(--s-7); }
+.unita__dati { position: sticky; top: calc(var(--nav) + var(--s-5)); display: grid; gap: var(--s-6); }
+.unita__testa { display: grid; gap: var(--s-4); }
+.unita__torna { font-size: var(--t-small); color: var(--muted); }
+.unita__torna:hover { color: var(--action); }
+.unita h1 { font: var(--display-weight) var(--t-h2)/1.05 var(--font-display); letter-spacing: var(--display-tracking); font-stretch: var(--display-stretch); }
+.unita__tipo { font-size: var(--t-lead); line-height: 1.5; }
+.unita__tipo span { display: block; color: var(--muted); font-size: var(--t-body); }
+.scelta { display: flex; flex-wrap: wrap; gap: var(--s-1); padding: 0; margin: 0; list-style: none; }
+.scelta > li > * { display: grid; place-items: center; min-width: 48px; height: 36px; padding-inline: var(--s-2); border: 1px solid var(--line-strong); border-radius: var(--r-sm); font: 500 var(--t-small)/1 var(--font-text); font-variant-numeric: tabular-nums; }
+.scelta a { transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease); }
+.scelta a:hover { border-color: var(--ink); }
+.scelta [aria-current] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.scelta span { color: color-mix(in oklab, var(--muted) 60%, var(--bg)); border-style: dashed; }
+.unita h2 { font: 500 var(--t-label)/1.4 var(--font-text); letter-spacing: 0.01em; color: var(--muted); margin-bottom: var(--s-3); }
+.unita .rows > li { align-items: baseline; cursor: default; padding-inline: var(--s-2); margin-inline: calc(-1 * var(--s-2)); transition: background-color 160ms var(--ease); }
+.unita .rows > li:first-child { padding-top: var(--s-4); }
+.unita .rows > li[data-render] { cursor: pointer; }
+.unita .rows > li.is-on { background: color-mix(in oklab, var(--ink) 6%, var(--bg)); }
+.unita .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.unita .rows__name i, .stanza i { display: inline-block; width: .45em; height: .45em; border-radius: 50%; background: var(--action); margin-right: .5em; vertical-align: .12em; }
+.unita .rows > li.somma { font-weight: 500; }
+.unita .rows > li.totale { border-bottom: 0; font-weight: 500; }
+.unita .rows > li.totale .rows__value { font: var(--display-weight) var(--t-h3)/1 var(--font-display); letter-spacing: var(--display-tracking); }
+.unita__nota { font-size: var(--t-small); line-height: 1.5; color: var(--muted); max-width: 56ch; }
+
+/* la pianta: il riquadro ha il rapporto dell'immagine, cosi' le scritte in percentuale non si spostano mai */
+.pianta { position: relative; container-type: inline-size; width: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.pianta > img { display: block; width: 100%; height: 100%; }
+.pianta__stanze { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pianta__stanze path { fill: var(--action); fill-opacity: 0; stroke: var(--action); stroke-opacity: 0; stroke-width: 2; vector-effect: non-scaling-stroke; transition: fill-opacity 220ms var(--ease), stroke-opacity 220ms var(--ease); }
+.pianta__stanze path.is-on { fill-opacity: .16; stroke-opacity: .9; }
+/* scritta di una stanza: tutto il testo sta DENTRO il riquadro; al passaggio si alza, si ingrandisce e cambia colore */
+.stanza { position: absolute; z-index: 1; translate: -50% -50%; display: grid; justify-items: center; gap: .12em; padding: .5em .75em; margin: 0;
+          background: var(--bg); color: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 26%, transparent); border-radius: var(--r-sm);
+          font: 500 clamp(9.5px, calc(100cqw / var(--m, 12) * 0.2), 14px)/1.2 var(--font-text); white-space: nowrap; text-align: center; cursor: pointer;
+          transition: transform 240ms cubic-bezier(.2, .8, .2, 1), background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), box-shadow 240ms var(--ease); }
+.stanza .sup { font-weight: 400; font-variant-numeric: tabular-nums; }
+.stanza .mis { font-weight: 400; font-size: .88em; color: var(--muted); font-variant-numeric: tabular-nums; transition: color 180ms var(--ease); }
+.stanza.verticale { writing-mode: vertical-rl; rotate: 180deg; padding: .75em .5em; }
+.stanza.verticale i { margin: 0 0 .5em; }
+.stanza:hover, .stanza:focus-visible, .stanza.is-on { z-index: 5; background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-4px) scale(1.08); box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--ink) 70%, transparent); }
+.stanza.verticale:hover, .stanza.verticale:focus-visible, .stanza.verticale.is-on { transform: translateX(4px) scale(1.08); }
+.stanza:hover .mis, .stanza:focus-visible .mis, .stanza.is-on .mis { color: color-mix(in oklab, var(--bg) 72%, var(--ink)); }
+.stanza:hover i, .stanza:focus-visible i, .stanza.is-on i { background: var(--bg); }
+.stanza:active { transform: translateY(-1px) scale(1.03); }
+.stanza.senza { cursor: default; }
+@container (max-width: 560px) { .stanza .mis { display: none; } .stanza { padding: .4em .55em; } }
+.pianta.fitta .stanza .mis { display: none; }
+.pianta.fitta .stanza { padding: .4em .55em; }
+
+/* i render delle stanze */
+.unita__render { margin-top: var(--s-9); }
+.unita__render > h2 { font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); margin-bottom: var(--s-6); }
+.unita__render .grid { row-gap: var(--s-6); }
+button.tile { appearance: none; background: none; border: 0; padding: 0; font: inherit; text-align: left; cursor: pointer; }
+button.tile:hover .tile__media > img, button.tile:focus-visible .tile__media > img { transform: scale(1.03); }
+.tile__head > span { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* visore dei render */
+.visore { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #121110; color: #f3f2ef; }
+.visore::backdrop { background: #121110; }
+.visore[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: visore-entra 220ms var(--ease); }
+@keyframes visore-entra { from { opacity: 0; } to { opacity: 1; } }
+.visore__barra { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding: var(--s-4) var(--s-5); }
+.visore__titolo { font: var(--display-weight) var(--t-lead)/1.2 var(--font-display); letter-spacing: var(--display-tracking); }
+.visore__titolo span { font: 400 var(--t-small)/1.4 var(--font-text); letter-spacing: 0; color: #a8a6a1; margin-left: var(--s-3); font-variant-numeric: tabular-nums; }
+.visore__scena { position: relative; min-height: 0; display: grid; place-items: center; padding-inline: var(--s-5); }
+.visore__scena img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.visore button { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #55534f; background: #121110; color: inherit; cursor: pointer; transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease); }
+.visore button:hover { background: #f3f2ef; color: #121110; border-color: #f3f2ef; }
+.visore button:active { transform: scale(.94); }
+.visore button:focus-visible { outline: 2px solid #f3f2ef; outline-offset: 3px; }
+.visore__freccia { position: absolute; top: 50%; translate: 0 -50%; }
+.visore__freccia--prima { left: var(--s-5); } .visore__freccia--dopo { right: var(--s-5); }
+.visore__piede { display: flex; justify-content: space-between; gap: var(--s-5); padding: var(--s-4) var(--s-5); font-size: var(--t-small); color: #a8a6a1; font-variant-numeric: tabular-nums; }
+
+.piede { padding-block: var(--s-8) var(--s-6); }
+.piede .grid { row-gap: var(--s-6); }
+.piede .footer__legal { margin-top: var(--s-7); }
+@media (max-width: 1023px) { .unita__dati { position: static; } .unita { padding-top: calc(var(--nav) + var(--s-5)); } }
+@media (prefers-reduced-motion: reduce) { .stanza, .pianta__stanze path, .visore[open], .visore button { transition: none; animation: none; } .stanza:hover, .stanza:focus-visible, .stanza.is-on { transform: none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Vai al contenuto</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Residence R26</a>
+    <nav class="nav__links" aria-label="Principale">
+      <div class="nav__item"><a class="nav__link" href="index.html#alloggi" aria-current="page">Alloggi</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#esterni">Esterni</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#interni">Interni</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#garage">Garage</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:info@studiotecnicovit.it?subject=Residence%20R26" id="chiedi">Richiedi informazioni</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="unita">
+  <div class="wrap grid unita__corpo">
+    <div class="span-7">
+      <div class="pianta" id="pianta"></div>
+    </div>
+    <div class="span-5 unita__dati">
+      <div class="unita__testa">
+        <a class="unita__torna" href="index.html#alloggi">&larr; Tutti gli alloggi</a>
+        <ul class="scelta" id="scelta" aria-label="Scegli l'alloggio"></ul>
+        <h1 id="nome">Alloggio</h1>
+        <p class="unita__tipo" id="tipo"></p>
+      </div>
+      <div>
+        <h2>Superficie utile dei locali</h2>
+        <ul class="rows" id="locali"></ul>
+      </div>
+      <div>
+        <h2>Pertinenze</h2>
+        <ul class="rows rows--spec" id="pertinenze"></ul>
+      </div>
+      <p class="unita__nota">Il punto granata segna i locali con il render: si apre dalla pianta o da questo elenco. Nei locali è indicata la superficie utile, al netto dei muri; il totale dell'alloggio è la superficie commerciale. Le misure sono l'ingombro massimo del locale.</p>
+    </div>
+  </div>
+  <div class="wrap unita__render" id="render" hidden>
+    <h2>I render delle stanze</h2>
+    <div class="grid" id="galleria"></div>
+  </div>
+</main>
+
+<footer class="footer footer--dark ground-inverse piede">
+  <div class="wrap">
+    <div class="grid">
+      <div class="span-6 stack-4"><p class="footer__lede">Residence R26, sette alloggi a Colfrancui di Oderzo.</p></div>
+      <div class="span-3 start-7 footer__col"><h3>Residence</h3><ul><li><a href="index.html#alloggi">Tutti gli alloggi</a></li><li><a href="index.html#esterni">Esterni</a></li><li><a href="index.html#garage">Garage</a></li></ul></div>
+      <div class="span-3 footer__col"><h3>Studio Tecnico VIT</h3><ul><li>Borgo San Giovanni, Portogruaro</li><li><a href="mailto:info@studiotecnicovit.it">info@studiotecnicovit.it</a></li><li><a href="tel:+390421705610">0421 705610</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>&copy; 2026 Studio Tecnico VIT &nbsp; Immagini indicative: fanno fede il capitolato e le tavole di progetto.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="visore" id="visore" aria-labelledby="visore-titolo">
+  <div class="visore__barra">
+    <p class="visore__titolo" id="visore-titolo"></p>
+    <button type="button" id="visore-chiudi" aria-label="Chiudi il render"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="visore__scena">
+    <img id="visore-foto" alt="">
+    <button type="button" class="visore__freccia visore__freccia--prima" id="visore-prima" aria-label="Render precedente"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="visore__freccia visore__freccia--dopo" id="visore-dopo" aria-label="Render successivo"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="visore__piede"><span id="visore-conta"></span><span>Immagine indicativa</span></div>
+</dialog>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="dati/pronti.js"></script>
+<script>
+(function () {
+  var ELENCO = ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07'];
+  var PRONTI = window.PRONTI || ['A05'];
+  var id = (new URLSearchParams(location.search).get('id') || 'A05').toUpperCase();
+  if (ELENCO.indexOf(id) < 0) id = 'A05';
+  var it = function (n) { return n.toFixed(2).replace('.', ','); };
+  var el = function (i) { return document.getElementById(i); };
+  el('scelta').innerHTML = ELENCO.map(function (a) {
+    if (a === id) return '<li><a href="alloggio.html?id=' + a + '" aria-current="page">' + a + '</a></li>';
+    return PRONTI.indexOf(a) >= 0 ? '<li><a href="alloggio.html?id=' + a + '">' + a + '</a></li>' : '<li><span title="Pianta in preparazione">' + a + '</span></li>';
+  }).join('');
+  el('nome').textContent = 'Alloggio ' + id;
+  el('chiedi').href = 'mailto:info@studiotecnicovit.it?subject=' + encodeURIComponent('Residence R26, alloggio ' + id);
+
+  var s = document.createElement('script'); s.src = 'dati/' + id + '.js';
+  s.onerror = function () { el('tipo').textContent = 'La pianta arredata di questo alloggio è in preparazione.'; };
+  s.onload = function () {
+    var A = window.ALLOGGI[id], P = el('pianta');
+    document.title = 'Residence R26: alloggio ' + id + ', ' + A.tipologia.toLowerCase() + ' di ' + it(A.sup_commerciale) + ' m²';
+    el('tipo').innerHTML = A.tipologia + ' al ' + A.piano.toLowerCase() + '<span>' + A.composizione.replace(/ · /g, ', ') + '</span>';
+    P.style.aspectRatio = String(A.rapporto);
+    P.innerHTML = '<img src="' + A.pianta + '" alt="Pianta arredata in scala dell\'alloggio ' + id + '">';
+    // Numeri che si contraddicono non si stampano: le misure (dal modello) si mostrano solo dove tornano con la superficie
+    // della scheda; di terrazze e portici si scrive solo il nome (la scheda ne da' il totale, nelle pertinenze).
+    function misOk(st) { if (st.esterno || st.sup == null) return false; return st.sup <= st.lx * st.ly * 1.01 && Math.abs(st.sup_modello - st.sup) / st.sup <= 0.05; }
+    function supTxt(st) { return st.esterno ? '' : it(st.sup != null ? st.sup : st.sup_modello) + ' m²'; }
+    function misTxt(st) { return misOk(st) ? it(st.lx) + ' × ' + it(st.ly) + ' m' : ''; }
+    var tutte = A.stanze.concat(A.esterni || []);
+    var conRender = tutte.filter(function (st) { return st.render; });
+
+    // contorno vero di ogni stanza, per accenderla sulla pianta
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'pianta__stanze'); svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    P.appendChild(svg);
+
+    function accendi(st, si) { document.querySelectorAll('[data-stanza="' + st.id + '"]').forEach(function (x) { x.classList.toggle('is-on', si); }); }
+    function lega(nodo, st) {
+      nodo.addEventListener('mouseenter', function () { accendi(st, true); }); nodo.addEventListener('mouseleave', function () { accendi(st, false); });
+      nodo.addEventListener('focus', function () { accendi(st, true); }); nodo.addEventListener('blur', function () { accendi(st, false); });
+      if (st.render) nodo.addEventListener('click', function () { apri(conRender.indexOf(st)); });
+    }
+    tutte.forEach(function (st) {
+      var sup = st.sup != null ? st.sup : st.sup_modello;
+      if (st.poli) {
+        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', st.poli.map(function (an) { return 'M' + an.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L') + ' Z'; }).join(' '));
+        p.setAttribute('data-stanza', st.id); svg.appendChild(p);
+      }
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'stanza' + (st.verticale ? ' verticale' : '') + (st.render ? '' : ' senza');
+      b.style.left = st.px + '%'; b.style.top = st.py + '%'; b.dataset.stanza = st.id;
+      b.innerHTML = '<b>' + (st.render ? '<i></i>' : '') + st.nome + '</b>' + (st.esterno ? '' : '<span class="sup">' + supTxt(st) + '</span>') + (st.verticale || !misOk(st) ? '' : '<span class="mis">' + misTxt(st) + '</span>');
+      b.setAttribute('aria-label', st.nome + (st.esterno ? '' : ', ' + supTxt(st)) + (st.render ? ': apri il render' : ''));
+      if (!st.render) b.setAttribute('aria-disabled', 'true');
+      lega(b, st); P.appendChild(b);
+    });
+
+    // nessuna scritta esce dal riquadro della pianta (su schermi stretti quelle sui bordi rientrano)
+    // e nessuna scritta copre un'altra: quelle che si toccano si allontanano di quanto basta
+    function rientra() {
+      var r = P.getBoundingClientRect(), bb = [].slice.call(P.querySelectorAll('.stanza'));
+      P.classList.toggle('fitta', r.width / A.metri[0] < 46);            // pochi pixel per metro: via le misure dalle scritte
+      bb.forEach(function (b) { b.style.marginLeft = b.style.marginTop = '0px'; });
+      var q = bb.map(function (b) { var c = b.getBoundingClientRect(); return { l: c.left, t: c.top, w: c.width, h: c.height, dx: 0, dy: 0 }; });
+      function dentro(o) {
+        if (o.l + o.dx < r.left + 4) o.dx = r.left + 4 - o.l; else if (o.l + o.dx + o.w > r.right - 4) o.dx = r.right - 4 - o.l - o.w;
+        if (o.t + o.dy < r.top + 4) o.dy = r.top + 4 - o.t; else if (o.t + o.dy + o.h > r.bottom - 4) o.dy = r.bottom - 4 - o.t - o.h;
+      }
+      q.forEach(dentro);
+      for (var k = 0; k < 40; k++) {
+        var mosso = false;
+        for (var i = 0; i < q.length; i++) for (var j = i + 1; j < q.length; j++) {
+          var a = q[i], c = q[j];
+          var ox = Math.min(a.l + a.dx + a.w, c.l + c.dx + c.w) - Math.max(a.l + a.dx, c.l + c.dx) + 3;
+          var oy = Math.min(a.t + a.dy + a.h, c.t + c.dy + c.h) - Math.max(a.t + a.dy, c.t + c.dy) + 3;
+          if (ox <= 0 || oy <= 0) continue;
+          mosso = true;
+          if (oy <= ox) { var s = (a.t + a.dy + a.h / 2 <= c.t + c.dy + c.h / 2) ? -1 : 1; a.dy += s * oy / 2; c.dy -= s * oy / 2; }
+          else { var s2 = (a.l + a.dx + a.w / 2 <= c.l + c.dx + c.w / 2) ? -1 : 1; a.dx += s2 * ox / 2; c.dx -= s2 * ox / 2; }
+          dentro(a); dentro(c);
+        }
+        if (!mosso) break;
+      }
+      bb.forEach(function (b, i) { b.style.marginLeft = Math.round(q[i].dx) + 'px'; b.style.marginTop = Math.round(q[i].dy) + 'px'; });
+    }
+    P.style.setProperty('--m', A.metri[0]);
+    P.querySelector('img').addEventListener('load', rientra); addEventListener('resize', rientra); setTimeout(rientra, 0); setTimeout(rientra, 600);
+
+    el('locali').innerHTML = A.stanze.map(function (st) {
+      return '<li data-stanza="' + st.id + '"' + (st.render ? ' data-render tabindex="0" role="button"' : '') + '><span class="rows__name">' + (st.render ? '<i></i>' : '') + st.nome + (misOk(st) ? '<small>' + misTxt(st) + '</small>' : '') + '</span><span class="rows__value">' + it(st.sup != null ? st.sup : st.sup_modello) + ' m²</span></li>';
+    }).join('');
+    // superfici (decisione di Maurizio, 30/11): dentro le stanze la superficie UTILE, il totale dell'alloggio e' quella COMMERCIALE
+    var utile = A.stanze.reduce(function (t, st) { return st.sup != null && t != null ? t + st.sup : null; }, 0);
+    el('locali').innerHTML += (utile != null ? '<li class="somma"><span class="rows__name">Totale superficie utile</span><span class="rows__value">' + it(utile) + ' m²</span></li>' : '') +
+      '<li class="totale"><span class="rows__name">Superficie commerciale</span><span class="rows__value">' + it(A.sup_commerciale) + ' m²</span></li>';
+    el('locali').querySelectorAll('li[data-stanza]').forEach(function (li) {
+      var st = A.stanze.filter(function (x) { return String(x.id) === li.dataset.stanza; })[0]; lega(li, st);
+      if (st.render) li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apri(conRender.indexOf(st)); } });
+    });
+    el('pertinenze').innerHTML = A.pertinenze.map(function (p) { return '<li><span class="rows__name">' + p.nome + '</span><span class="rows__value">' + it(p.sup) + ' m²</span></li>'; }).join('');
+
+    if (conRender.length) {
+      el('render').hidden = false;
+      el('galleria').innerHTML = conRender.map(function (st, i) {
+        return '<button type="button" class="tile span-4" data-i="' + i + '"><span class="tile__media"><img src="' + st.render + '" alt="Render: ' + st.nome.toLowerCase() + ' dell\'alloggio ' + id + '" loading="lazy"></span><span class="tile__head"><b>' + st.nome + '</b><span>' + supTxt(st) + '</span></span></button>';
+      }).join('');
+      el('galleria').querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { apri(+b.dataset.i); }); });
+    }
+
+    // visore
+    var V = el('visore'), foto = el('visore-foto'), ora = 0;
+    function mostra(i) {
+      ora = (i + conRender.length) % conRender.length; var st = conRender[ora];
+      foto.onerror = function () { foto.onerror = null; if (st.render_bozza) foto.src = st.render_bozza; };
+      foto.src = st.render; foto.alt = 'Render: ' + st.nome.toLowerCase() + ' dell\'alloggio ' + id;
+      el('visore-titolo').innerHTML = st.nome + '<span>' + supTxt(st) + (misOk(st) ? ' · ' + misTxt(st) : '') + '</span>';
+      el('visore-conta').textContent = 'Alloggio ' + id + ' · ' + (ora + 1) + ' di ' + conRender.length;
+      var piu = conRender.length > 1; el('visore-prima').hidden = !piu; el('visore-dopo').hidden = !piu;
+    }
+    function apri(i) { if (i < 0) return; mostra(i); if (V.showModal) V.showModal(); else V.setAttribute('open', ''); }
+    function chiudi() { if (V.close) V.close(); else V.removeAttribute('open'); }
+    el('visore-chiudi').addEventListener('click', chiudi);
+    el('visore-prima').addEventListener('click', function () { mostra(ora - 1); });
+    el('visore-dopo').addEventListener('click', function () { mostra(ora + 1); });
+    V.addEventListener('click', function (e) { if (e.target === V || e.target.classList.contains('visore__scena')) chiudi(); });
+    V.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(ora - 1); if (e.key === 'ArrowRight') mostra(ora + 1); });
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>
