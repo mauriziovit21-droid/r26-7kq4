@@ -147,6 +147,12 @@ svg.saluto .alloggio3d path { animation: saluto 1.5s var(--esce) both; animation
 .pertinenze { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
 .pertinenze span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--linea); font-size: 13px; color: rgba(245, 243, 239, .86); }
 .scheda .azioni { display: flex; gap: 10px; flex-wrap: wrap; }
+/* 09/12: fila di foto degli interni nella scheda dell'alloggio (si aprono nel visore) */
+.interni { display: flex; gap: 8px; overflow-x: auto; margin: -8px 0 18px; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.interni::-webkit-scrollbar { display: none; }
+.interni button { flex: 0 0 auto; width: 96px; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; background: none; cursor: pointer; transition: transform .3s var(--molla), border-color .2s; }
+.interni button:hover, .interni button:focus-visible { transform: translateY(-2px); border-color: rgba(255, 255, 255, .7); }
+.interni img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* la pianta */
 .pianta-vista { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 34px; padding: 104px 44px 44px; }
@@ -731,11 +737,13 @@ body[data-stato="piani"] .piani__carta { transform: none; opacity: 1; transition
       '<div><dt data-conta="' + camere(A) + '">' + camere(A) + '</dt><dd>' + (camere(A) === 1 ? 'camera' : 'camere') + '</dd></div><div><dt data-conta="' + bagni(A) + '">' + bagni(A) + '</dt><dd>' + (bagni(A) === 1 ? 'bagno' : 'bagni') + '</dd></div></dl>' +
       affacciHtml(id) +
       '<div class="pertinenze">' + A.pertinenze.map(function (p) { return '<span>' + (p.nome === 'Garage' && GARAGE[id] ? 'Garage ' + GARAGE[id] : p.nome) + ' ' + it(p.sup) + ' m²</span>'; }).join('') + '</div>' +
+      (function () { var L = conRender(A); return L.length ? '<div class="interni" aria-label="Foto degli interni">' + L.map(function (x, k) { return '<button type="button" data-foto="' + k + '" title="' + x.nome + '"><img src="' + x.render.replace(/\.jpg$/, '-mini.jpg') + '" alt="' + x.nome + ', alloggio ' + id + '" loading="lazy"></button>'; }).join('') + '</div>' : ''; })() +
       '<div class="azioni"><button type="button" class="pillola pillola--piena maiuscole" data-azione="pianta">Apri la pianta arredata <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h9M7.5 3 11.5 7l-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       (VIDEO_TOUR[id] ? '<button type="button" class="pillola pillola--vuota maiuscole" data-azione="tour">Video tour <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2v8l7-4z" fill="currentColor"/></svg></button>' : '') +
       (TOUR[id] ? '<a class="pillola pillola--vuota maiuscole" href="' + TOUR[id] + '">Cammina dentro</a>' : '') +
       (LUCE_PRONTE[id] ? '<button type="button" class="pillola pillola--vuota maiuscole" data-azione="luce">Luce naturale</button>' : '') +
       '<a class="pillola pillola--vuota maiuscole" href="schede/SCHEDA_' + id + '_Residence_R26.pdf" target="_blank" rel="noopener">Scheda PDF</a>' + '</div>';
+    $('scheda').querySelectorAll('[data-foto]').forEach(function (f) { f.addEventListener('click', function () { apriVisore(conRender(A), +f.dataset.foto); }); });   // 09/12: foto degli interni nella scheda
     $('chiedi').href = 'mailto:info@studiotecnicovit.it?subject=' + encodeURIComponent('Residence R26, alloggio ' + id);
     vista('alloggio'); mostra(id, function () { poligoni(); }); poligoni(); contatori($('scheda'));
   }
